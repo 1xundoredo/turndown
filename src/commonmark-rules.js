@@ -255,6 +255,28 @@ rules.image = {
   }
 }
 
+rules.katexInline = {
+  filter: function (node) {
+    return node.nodeName === 'SPAN' && node.classList.contains('katex--inline')
+  },
+
+  replacement: function (content, node) {
+    const annotation = node.querySelector('annotation')
+    return annotation ? "$" + annotation.textContent + "$" : content;
+  }
+}
+
+rules.katexDisplay = {
+  filter: function (node) {
+    return node.nodeName === 'SPAN' && node.classList.contains('katex--display')
+  },
+
+  replacement: function (content, node) {
+    const annotation = node.querySelector('annotation')
+    return annotation ? "\n$$" + annotation.textContent + "$$\n" : content;
+  }
+}
+
 function cleanAttribute (attribute) {
   return attribute ? attribute.replace(/(\n+\s*)+/g, '\n') : ''
 }

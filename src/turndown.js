@@ -169,7 +169,7 @@ function postProcess (output) {
     }
   })
 
-  return output.replace(/^[\t\r\n]+/, '').replace(/[\t\r\n\s]+$/, '')
+  return output.replace(/^[\t\r\n]+/, '').replace(/[\t\r\n\s]+$/, '').replace(/\$\$\n /, '$$\n')
 }
 
 /**
